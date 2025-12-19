@@ -6,7 +6,7 @@ from PIL import Image
 st.set_page_config(
     page_title="BetAI - Derbi Kahini",
     page_icon="⚽",
-    layout="wide"  # Fotoğraflar sığsın diye geniş ekran yaptık
+    layout="wide"
 )
 
 # --- CSS (Yeşil/Siyah İddaa Teması) ---
@@ -20,10 +20,26 @@ st.markdown("""
         border-radius: 5px; height: 50px; width: 100%; font-size: 20px;
     }
     .stButton>button:hover { background-color: #00cc6a; color: white; }
+    
+    /* Yeni eklenen alıntı stili */
+    .quote-box {
+        border-left: 5px solid #ffcc00;
+        background-color: rgba(255, 204, 0, 0.1);
+        padding: 15px;
+        margin: 20px 0;
+        font-style: italic;
+    }
+    .quote-author {
+        display: block;
+        text-align: right;
+        font-weight: bold;
+        color: #ffcc00;
+        font-size: 0.9em;
+    }
     </style>
     """, unsafe_allow_html=True)
 
-# --- ARAYÜZ (Gürkan'ı Kandıran Kısım) ---
+# --- ARAYÜZ (Kandırmaca Kısmı) ---
 st.title("⚽ BetAI: Süper Lig Kahini v3.0")
 st.markdown("Yapay Zeka destekli, %98 başarı oranlı derbi tahmin sistemi.")
 st.divider()
@@ -44,19 +60,19 @@ mac_secimi = st.selectbox(
 st.write("⚠️ *Sistem, son 10 yılın derbi istatistiklerini tarıyor...*")
 st.divider()
 
-# --- BUTON VE SÜRPRİZ ---
+# --- BUTON VE SÜRPRİZ ANI ---
 if st.button("MAÇ SKORUNU TAHMİN ET 🎲"):
     
-    # SAHTE YÜKLEME EKRANI
+    # SAHTE YÜKLEME
     progress_text = "Veriler analiz ediliyor..."
     my_bar = st.progress(0, text=progress_text)
 
     adımlar = [
         "İcardi'nin son antrenman verileri çekiliyor...",
         "Fred'in koşu mesafeleri hesaplanıyor...",
-        "Muslera ve Livakovic refleks analizi...",
+        "Okan Buruk ve İsmail Kartal taktik analizi...",
         "Yapay zeka skoru belirliyor...",
-        "SONUÇ HAZIRLANIYOR!"
+        "KRİTİK BİLGİYE ULAŞILDI!"
     ]
 
     for percent_complete in range(100):
@@ -66,47 +82,70 @@ if st.button("MAÇ SKORUNU TAHMİN ET 🎲"):
             my_bar.text(adımlar[percent_complete // 20])
 
     time.sleep(0.5)
-    my_bar.empty() # Çubuğu temizle
+    my_bar.empty()
 
-    # --- SÜRPRİZ ANI ---
-    st.balloons() # Konfetiler
+    # --- BÜYÜK SÜRPRİZ BAŞLIYOR ---
+    st.balloons()
     
+    # Ana Başlık
     st.markdown("""
     <div style="text-align: center;">
-        <h1 style='color: #ffcc00 !important; font-size: 60px;'>🎉 GÜÜÜÜRKAAAN! 🎉</h1>
-        <h2 style='color: white;'>MAÇI BOŞVER, İYİ Kİ DOĞDUN KRAL!</h2>
+        <h1 style='color: #ffcc00 !important; font-size: 70px; text-shadow: 2px 2px 4px #000;'>🎉 GÜÜÜÜRKAAAN! 🎉</h1>
+        <h2 style='color: white;'>MAÇI BOŞVER, KRALIN DOĞUM GÜNÜ BUGÜN!</h2>
     </div>
     """, unsafe_allow_html=True)
 
-    # 3 FOTOĞRAFI YAN YANA GÖSTERME
-    st.success("✅ TAHMİN SONUCU: Yeni yaşın bu fotoğraflardaki kadar efsane geçecek!")
-    
+    st.success("✅ TAHMİN SONUCU: Yeni yaşın şampiyonluk tadında geçecek!")
+
+    # --- UZATILMIŞ VE ÖZELLEŞTİRİLMİŞ MESAJ KISMI ---
+    st.markdown("""
+    ### 🎙️ Maç Sonu Analizi (Doğum Günü Özel)
+
+    Kardeşim, futbol 90 dakika ama bizim dostluğumuz uzatmalara bile gitmez, sonsuzdur. 
+    Bugün senin günün ve stüdyoda senin için özel yorumlar var:
+
+    <div class="quote-box">
+        "Hayat bazen istediğini vermez, saha ağırlaşır, şartlar zorlaşır. Ama önemli olan o mücadeleyi bırakmamaktır. Gürkan kardeşim de hayat sahasında mücadelesiyle, duruşuyla 'ben buradayım' diyenlerden. Yeni yaşı, yeni bir sezon başlangıcı gibi hayırlı olsun. Gerçekler acıdır ama bu doğum günü gerçeği çok tatlı."
+        <span class="quote-author">- Aykut Hoca (Yapay Zeka Versiyonu)</span>
+    </div>
+
+    <div class="quote-box">
+        "Bakın, bu bir karakter meselesidir! Sahaya çıkarsın, işini yaparsın, terinin son damlasına kadar savaşırsın. Gürkan'a bakınca işte o saf, temiz ve mücadeleci karakteri görüyorum. Bu yaşta böyle bir duruş, inanılmaz! Harika bir sene seni bekliyor!"
+        <span class="quote-author">- Erbatur Abi (Coşkulu Versiyonu)</span>
+    </div>
+
+    Yeni yaşında transfer tekliflerin bol olsun (iş/kariyer), sakatlık (hastalık) senden uzak dursun, asistlerin (iyiliklerin) ve gollerin (başarıların) hiç bitmesin!
+    """, unsafe_allow_html=True)
+
+    st.divider()
+
+    # --- FOTOĞRAFLAR (Hala .jpeg olarak ayarlı) ---
+    st.write("### 📸 Şampiyonluk Albümünden Kareler:")
     resim_col1, resim_col2, resim_col3 = st.columns(3)
 
     try:
         with resim_col1:
-            img1 = Image.open("foto1.jpg")
+            img1 = Image.open("foto1.jpeg") 
             st.image(img1, use_container_width=True)
-            st.caption("Dostluk Level: 100")
+            st.caption("Dostluk Derbisi")
 
         with resim_col2:
-            img2 = Image.open("foto2.jpg")
+            img2 = Image.open("foto2.jpeg")
             st.image(img2, use_container_width=True)
-            st.caption("Efsane Anılar")
+            st.caption("Efsane Anlar")
 
         with resim_col3:
-            img3 = Image.open("foto3.jpg")
+            img3 = Image.open("foto3.jpeg")
             st.image(img3, use_container_width=True)
             st.caption("Nice Senelere")
             
     except FileNotFoundError:
-        st.error("Fotoğraflar bulunamadı! İsimlerini foto1.jpg, foto2.jpg, foto3.jpg yaptığından emin ol.")
+        st.error("HATA: Fotoğraflar (.jpeg) bulunamadı!")
 
-    st.write("""
-    ---
-    ### Doğum Günün Kutlu Olsun Kardeşim! 🎂
-    Futbol bahane, maksat yüzünü güldürmekti.
-    Nice mutlu, sağlıklı ve birlikte nice anılara...
-    
-    **- Berat**
-    """)
+    # --- Final İmzası ---
+    st.markdown("""
+    <div style="text-align: center; margin-top: 30px; font-size: 1.2em;">
+        Tekrardan doğum günün kutlu olsun kardeşim. İyi ki varsın! 🎂<br>
+        <b style="color: #ffcc00;">- Berat -</b>
+    </div>
+    """, unsafe_allow_html=True)
